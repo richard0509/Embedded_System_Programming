@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<device schemaVersion="1.1" xmlns:xs="http://www.w3.org/2001/XMLSchema-instance">
+  <name>TEST_DEVICE</name>
+  <version>1.0</version>
+  <description>Minimal SVD for Extension Host reload testing</description>
+  <addressUnitBits>8</addressUnitBits>
+  <width>32</width>
+  <peripherals>
+    <peripheral>
+      <name>HELLO</name>
+      <description>Test peripheral - if you see this, the NEW svd was loaded</description>
+      <baseAddress>0x40000000</baseAddress>
+      <addressBlock>
+        <offset>0x0</offset>
+        <size>0x10</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <registers>
+        <register>
+          <name>NEW_SVD_LOADED</name>
+          <description>Dummy register - confirms new SVD is active</description>
+          <addressOffset>0x0</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0xDEADBEEF</resetValue>
+        </register>
+        <register>
+          <name>OLD_SVD_LOADED</name>
+          <description>If you see THIS name instead, the cache was not cleared</description>
+          <addressOffset>0x4</addressOffset>
+          <size>32</size>
+          <access>read-write</access>
+          <resetValue>0xCAFEBABE</resetValue>
+        </register>
+      </registers>
+    </peripheral>
+  </peripherals>
+</device>
