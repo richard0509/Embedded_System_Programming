@@ -1,0 +1,50 @@
+
+main.o:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00000000 <main>:
+   0:	b580      	push	{r7, lr}
+   2:	af00      	add	r7, sp, #0
+   4:	f7ff fffe 	bl	0 <enable_processor_faults>
+   8:	4807      	ldr	r0, [pc, #28]	@ (28 <main+0x28>)
+   a:	f7ff fffe 	bl	0 <init_scheduler_stack>
+   e:	f7ff fffe 	bl	0 <init_tasks_stack>
+  12:	f44f 707a 	mov.w	r0, #1000	@ 0x3e8
+  16:	f7ff fffe 	bl	0 <init_systick_timer>
+  1a:	f7ff fffe 	bl	0 <led_init_all>
+  1e:	f7ff fffe 	bl	0 <switch_sp2psp>
+  22:	f7ff fffe 	bl	0 <task1_handler>
+  26:	e7fe      	b.n	26 <main+0x26>
+  28:	2001ec00 			@ <UNDEFINED> instruction: 2001ec00
+
+Disassembly of section .comment:
+
+00000000 <.comment>:
+   0:	43434700 	movtmi	r4, #14080	@ 0x3700
+   4:	4128203a 			@ <UNDEFINED> instruction: 4128203a
+   8:	20686372 			@ <UNDEFINED> instruction: 20686372
+   c:	6f706552 			@ <UNDEFINED> instruction: 6f706552
+  10:	6f746973 			@ <UNDEFINED> instruction: 6f746973
+  14:	20297972 			@ <UNDEFINED> instruction: 20297972
+  18:	312e3631 			@ <UNDEFINED> instruction: 312e3631
+  1c:	Address 0x1c is out of bounds.
+
+
+Disassembly of section .ARM.attributes:
+
+00000000 <.ARM.attributes>:
+   0:	00002d41 			@ <UNDEFINED> instruction: 00002d41
+   4:	61656100 			@ <UNDEFINED> instruction: 61656100
+   8:	01006962 			@ <UNDEFINED> instruction: 01006962
+   c:	00000023 			@ <UNDEFINED> instruction: 00000023
+  10:	2d453705 			@ <UNDEFINED> instruction: 2d453705
+  14:	0d06004d 			@ <UNDEFINED> instruction: 0d06004d
+  18:	02094d07 			@ <UNDEFINED> instruction: 02094d07
+  1c:	01140412 			@ <UNDEFINED> instruction: 01140412
+  20:	03170115 			@ <UNDEFINED> instruction: 03170115
+  24:	01190118 			@ <UNDEFINED> instruction: 01190118
+  28:	061e011a 			@ <UNDEFINED> instruction: 061e011a
+  2c:	Address 0x2c is out of bounds.
+
